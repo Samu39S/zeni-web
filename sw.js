@@ -1,14 +1,23 @@
-const CACHE_NAME = 'zeni-pwa-v198';
-const BASE_PATH = '/zeni-web/';
-const INDEX_URL = '/zeni-web/index.html';
+const CACHE_NAME = 'zeni-pwa-v199';
+const BASE_PATH = (() => {
+  try {
+    const scopePath = self.registration?.scope
+      ? new URL(self.registration.scope).pathname
+      : '/zeni-web/';
+    return scopePath.endsWith('/') ? scopePath : `${scopePath}/`;
+  } catch {
+    return '/zeni-web/';
+  }
+})();
+const INDEX_URL = `${BASE_PATH}index.html`;
 
 const PRECACHE_URLS = [
-  '/zeni-web/',
-  '/zeni-web/index.html',
-  '/zeni-web/manifest.json',
-  '/zeni-web/icon-192.png',
-  '/zeni-web/icon-512.png',
-  '/zeni-web/apple-touch-icon.png',
+  BASE_PATH,
+  INDEX_URL,
+  `${BASE_PATH}manifest.json`,
+  `${BASE_PATH}icon-192.png`,
+  `${BASE_PATH}icon-512.png`,
+  `${BASE_PATH}apple-touch-icon.png`,
 ];
 
 const IGNORED_HOST_SUFFIXES = [
@@ -27,12 +36,12 @@ function isIgnoredHost(hostname) {
 }
 
 function isCacheFirstAsset(request, url) {
-  if (url.pathname === '/zeni-web/sw.js') {
+  if (url.pathname === `${BASE_PATH}sw.js`) {
     return false;
   }
   if (
-    url.pathname.startsWith('/zeni-web/_expo/static/') ||
-    url.pathname.startsWith('/zeni-web/assets/')
+    url.pathname.startsWith(`${BASE_PATH}_expo/static/`) ||
+    url.pathname.startsWith(`${BASE_PATH}assets/`)
   ) {
     return true;
   }
