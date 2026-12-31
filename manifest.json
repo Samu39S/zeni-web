@@ -1,15 +1,87 @@
 {
-  "name": "Zeni — Caja Chica",
+  "id": "/zeni-web/",
+  "name": "Zeni — Caja Chica e IA",
   "short_name": "Zeni",
-  "description": "Control minimalista de caja chica, facturas y reportes PDF/Excel.",
+  "description": "App minimalista y 100% local para control de caja chica, facturas con NCF/RNC/ITBIS, asistente Gemini IA, reportes PDF/Excel y respaldos en Google Drive.",
+  "lang": "es",
+  "dir": "ltr",
   "start_url": "/zeni-web/",
   "scope": "/zeni-web/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#0B0B0E",
   "background_color": "#0B0B0E",
+  "theme_color": "#0B0B0E",
+  "categories": [
+    "finance",
+    "productivity",
+    "business"
+  ],
+  "prefer_related_applications": false,
   "icons": [
-    { "src": "/zeni-web/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/zeni-web/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "/zeni-web/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/zeni-web/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/zeni-web/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/zeni-web/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nueva Factura",
+      "short_name": "Factura",
+      "description": "Registrar una nueva factura o comprobante fiscal",
+      "url": "/zeni-web/capture",
+      "icons": [
+        {
+          "src": "/zeni-web/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Zeni IA",
+      "short_name": "Zeni IA",
+      "description": "Abrir el asistente Gemini IA",
+      "url": "/zeni-web/assistant",
+      "icons": [
+        {
+          "src": "/zeni-web/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Reportes",
+      "short_name": "Reportes",
+      "description": "Ver arqueo y exportar reportes PDF/Excel",
+      "url": "/zeni-web/arqueo",
+      "icons": [
+        {
+          "src": "/zeni-web/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
