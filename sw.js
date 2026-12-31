@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zeni-pwa-v170';
+const CACHE_NAME = 'zeni-pwa-v180';
 const BASE_PATH = '/zeni-web/';
 const INDEX_URL = '/zeni-web/index.html';
 
