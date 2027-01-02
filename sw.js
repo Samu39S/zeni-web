@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zeni-pwa-v202';
+const CACHE_NAME = 'zeni-pwa-v203';
 const BASE_PATH = (() => {
   try {
     const scopePath = self.registration?.scope
